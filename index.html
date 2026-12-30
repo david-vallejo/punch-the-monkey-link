@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Punch the Monkey Saves the Day</title>
+<meta name="description" content="Help Punch win back his stuffed orangutan. Free to start on iPhone and iPad.">
+<meta property="og:title" content="Punch the Monkey Saves the Day">
+<meta property="og:description" content="Help Punch win back his stuffed orangutan. Free to start on iPhone and iPad.">
+<meta property="og:image" content="https://david-vallejo.github.io/punch-the-monkey-link/icon.jpg">
+<meta name="theme-color" content="#2f9ae8">
+<link rel="icon" href="icon.jpg">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100svh;background:#2f9ae8;color:#231a4d;font-family:ui-rounded,"SF Pro Rounded",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:20px 20px 28px;-webkit-text-size-adjust:100%}
+main{width:100%;max-width:420px;text-align:center}
+.icon{width:132px;height:132px;border-radius:30px;border:5px solid #fff;display:block;margin:0 auto 12px}
+h1{font-size:30px;line-height:1.08;font-weight:900;text-wrap:balance}
+.sub,.or,.note{text-wrap:balance}
+.sub{font-size:17px;line-height:1.35;font-weight:600;margin:8px 0 18px}
+.btn{display:block;width:100%;border:0;border-radius:20px;padding:18px;font:inherit;font-size:19px;font-weight:800;text-decoration:none;cursor:pointer;background:#cf2222;color:#fff}
+.btn:focus-visible{outline:4px solid #231a4d;outline-offset:3px}
+.trapped,.trapped.point{display:none}
+.in-app .trapped{display:block}
+.in-app .trapped.point{display:flex}
+.in-app .direct{display:none}
+.in-app .icon{width:96px;height:96px;border-radius:22px}
+.in-app h1{font-size:25px}
+.point{display:flex;justify-content:flex-end;align-items:flex-start;gap:8px;font-size:20px;font-weight:900;text-align:right;height:74px;margin-right:-4px}
+.point span{padding-top:34px}
+.point svg{width:58px;height:70px;animation:nudge 1s ease-in-out infinite alternate}
+@keyframes nudge{to{transform:translate(5px,-7px)}}
+@media(prefers-reduced-motion:reduce){.point svg{animation:none}}
+.card{background:#fff;border-radius:24px;padding:20px;text-align:left;margin:16px 0 12px}
+.card h2{font-size:20px;font-weight:900;margin-bottom:12px}
+ol{list-style:none;padding:0}
+li{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:700;line-height:1.3}
+li+li{margin-top:12px}
+li b{flex:none;width:34px;height:34px;border-radius:50%;background:#ffd04a;display:grid;place-items:center;font-weight:900}
+.dots{background:#231a4d;color:#fff;border-radius:9px;padding:1px 9px;letter-spacing:1px}
+.or{font-size:16px;font-weight:700;margin:0 0 10px}
+.note{font-size:16px;font-weight:700;line-height:1.4;margin-top:12px;min-height:22px;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
+</style>
+</head>
+<body>
+<main>
+  <div class="trapped point" aria-hidden="true"><span>Tap ••• up here</span>
+    <svg viewBox="0 0 58 70" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 62C30 58 44 40 46 10"/><path d="M30 24 46 8l10 19"/></svg>
+  </div>
+  <img class="icon" src="icon.jpg" alt="Punch, a small monkey wearing red boxing gloves" width="132" height="132">
+  <h1>Punch the Monkey Saves the Day</h1>
+
+  <div class="direct">
+    <p class="sub">Help Punch win back his stuffed orangutan. Free to start on iPhone and iPad.</p>
+    <a class="btn" href="https://apps.apple.com/us/app/punch-the-monkey-saves-the-day/id6849737469">Get it on the App Store</a>
+    <p class="note" id="android" hidden>The game is on iPhone and iPad only right now.</p>
+  </div>
+
+  <div class="trapped">
+    <div class="card">
+      <h2>Two taps to get the game</h2>
+      <ol>
+        <li><b>1</b><span>Tap <span class="dots">•••</span> at the top right</span></li>
+        <li><b>2</b><span>Tap “Open in browser”</span></li>
+      </ol>
+    </div>
+    <p class="or">Don’t see it? Copy the link and paste it in Safari.</p>
+    <button class="btn" id="copy" type="button">Copy link</button>
+    <p class="note" id="msg" role="status"></p>
+  </div>
+</main>
+<script>
+(function () {
+  var STORE = 'https://apps.apple.com/us/app/punch-the-monkey-saves-the-day/id6849737469';
+  var PAGE = 'https://david-vallejo.github.io/punch-the-monkey-link/';
+  var ua = navigator.userAgent || '';
+  var android = /Android/i.test(ua);
+  var ios = !android && (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1));
+  var named = /musical_ly|Bytedance|TikTok|trill_|Instagram|FBAN|FBAV/i.test(ua);
+  // iOS in-app browsers normally leave "Safari/" out of the user agent; real browsers include it.
+  var inApp = !android && (named || (ios && !/Safari\//.test(ua)));
+
+  if (android) document.getElementById('android').hidden = false;
+  if (inApp) document.documentElement.classList.add('in-app');
+  else if (ios) location.replace(STORE);
+
+  var msg = document.getElementById('msg');
+  function done(ok) {
+    msg.textContent = ok ? 'Copied! Now open Safari and paste it.' : 'Type this in Safari: ' + PAGE;
+    if (ok) document.getElementById('copy').textContent = 'Link copied';
+  }
+  function oldCopy() {
+    var t = document.createElement('textarea');
+    t.value = PAGE; t.readOnly = true;
+    t.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px';
+    document.body.appendChild(t); t.select(); t.setSelectionRange(0, PAGE.length);
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    t.remove(); return ok;
+  }
+  document.getElementById('copy').addEventListener('click', function () {
+    if (oldCopy()) return done(true);
+    if (navigator.clipboard) navigator.clipboard.writeText(PAGE).then(function () { done(true); }, function () { done(false); });
+    else done(false);
+  });
+})();
+</script>
+</body>
+</html>
